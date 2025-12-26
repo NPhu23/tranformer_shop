@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Transformers Collector Shop</title>
+    <link rel="icon" href="assets/img/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="main-logo"> <h1>MECHA STORE</h1>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Tìm kiếm chiến binh...">
+                <select id="sort-price" class="sort-select">
+                    <option value="default">Sắp xếp theo giá</option>
+                    <option value="low">Giá: Thấp đến Cao</option>
+                    <option value="high">Giá: Cao đến Thấp</option>
+                </select>
+            </div>
+
+          <div class="cart-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+    <span id="cart-count">0</span>
+</div>
+        </div>
+
+        <nav class="main-menu">
+            <ul>
+                <li class="menu-item active" data-filter="all">TẤT CẢ</li>
+                <li class="menu-item" data-filter="Autobots">AUTOBOTS</li>
+                <li class="menu-item" data-filter="Decepticons">DECEPTICONS</li>
+                <li class="menu-item" data-filter="Maximals">MAXIMALS</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="product-grid" id="product-list"></section>
+    </main>
+
+   <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-left">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-right">
+                    <h2 id="modal-name"></h2>
+                    <span id="modal-category" class="category"></span>
+                    <p id="modal-desc"></p>
+                    <div class="modal-price" id="modal-price"></div>
+                    <button class="btn-add-modal">THÊM VÀO GIỎ HÀNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>GIỎ HÀNG CỦA BẠN</h2>
+            <button id="close-cart">X</button>
+        </div>
+        <div id="cart-items" class="cart-items-list"></div>
+        <div class="cart-footer">
+            <div class="total-price">
+                TỔNG CỘNG: <span id="total-amount">0 VNĐ</span>
+            </div>
+            <button class="btn-checkout">THANH TOÁN NGAY</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div id="order-success" class="order-success-overlay">
+        <div class="success-card">
+            <div class="success-icon">✅</div>
+                <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+                    <p>Chiến binh của bạn đang trên đường chuẩn bị xuất kích.</p>
+                        <button id="close-success">TIẾP TỤC MUA SẮM</button>
+            </div>
+    </div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="main-logo">
+                <h2>MECHA STORE</h2>
+            </div>
+            <p>Hệ thống cung cấp mô hình Transformers chính hãng hàng đầu Việt Nam. Nơi hội tụ của những chiến binh thép huyền thoại.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>LIÊN HỆ</h3>
+            <ul>
+                <li>📍 Địa chỉ: 123 Đường Cybertron, TP. HCM</li>
+                <li>📞 Hotline: 0900.XXX.XXX</li>
+                <li>✉️ Email: contact@mechastore.vn</li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>THEO DÕI CHÚNG TÔI</h3>
+            <div class="social-icons">
+                <a href="#" class="social-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="#" class="social-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="#" class="social-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-col">
+    <h3>BẢN ĐỒ CỬA HÀNG</h3>
+    <div class="google-map">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.494668100174!2d106.660170575838!3d10.773387259252445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f2482343831%3A0x628004f4a9b6c434!2zMTI0IFPGsCBW4bqhbiBI4bqhbmgsIFBoxrDhu51uZyAxMiwgUXXhuq1uIDEwLCBI4buTIENow60gTWluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" 
+            width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+    </div>
+</div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 MECHA STORE - All rights reserved.</p>
+    </div>
+</footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
